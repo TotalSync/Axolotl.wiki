@@ -1,5 +1,3 @@
-## Items
-
 Items are an one of the basic starting points in RoR2. Instead of opting for using a library to do most of the heavy lifting for me, I decided it would be a good idea to write a wrapper for myself. Perhaps this is my Engineer showing. Please note that Items and Equipment are very different things.
 
 Items are composed of a number of important component:
@@ -14,10 +12,10 @@ Items are composed of a number of important component:
 
 ![An image of a new ItemDef](https://github.com/TotalSync/Axolotl/blob/main/src/img/itemdef.png?raw=true)
 
-Creating a new ItemDef from thunderkit will yeild the shown data above. The first thing you notice is the Tier, and tokens. Most of these spaces are self-explainator. Do note, that for any Language Token, the convention is to follow this format: `[MODPREFIX]_[ITEMFUNCTION]_[TYPETAG]` as an example, for the Item, Greedy Milk, its pickup token looks like: `AXOLOT_HEALTH_PER_LEVEL_PICKUP`. These tokens are used with R2API to replace the token name itself, with the appropriate text needed. I am currently transitioning to a new way of managing Language Tokens, so I will not include much here. Also do note, that when creating the language file strings, you can use RoR2's [styling](https://github.com/risk-of-thunder/R2Wiki/wiki/Style-Reference-Sheet) to help bring your items alive.
+Creating a new ItemDef from thunderkit will yield the shown data above. The first thing you notice is the Tier, and tokens. Most of these spaces are self-explainator. Do note, that for any Language Token, the convention is to follow this format: `[MODPREFIX]_[ITEMFUNCTION]_[TYPETAG]` as an example, for the Item, Greedy Milk, its pickup token looks like: `AXOLOT_HEALTH_PER_LEVEL_PICKUP`. These tokens are used with R2API to replace the token name itself, with the appropriate text needed. I am currently transitioning to a new way of managing Language Tokens, so I will not include much here. Also do note, that when creating the language file strings, you can use RoR2's [styling](https://github.com/risk-of-thunder/R2Wiki/wiki/Style-Reference-Sheet) to help bring your items alive.
 
 
-Another powerful tool in this is the bool `hidden`. This prevents the item from showing up on the players item bar at the top. I will expound upon this in the Starglass section.
+Another powerful tool in this is the bool `hidden`. This prevents the item from showing up on the players item bar at the top. I will expound upon this in the [Starglass](#Starglass) section.
 
 ### IDRs
 IDRs are the next big topic. IDRs determine how items are shown on the player. These can be a bitch to do by hand. Thankfully KingEnderBrine made a lovely [helper mod](https://thunderstore.io/package/KingEnderBrine/ItemDisplayPlacementHelper/) for this.
@@ -39,7 +37,7 @@ idr.Add("mdlCommandoDualies", new RoR2.ItemDisplayRule[]
 ```
 IDRs suck, but they add a lot to the game. I would suggest taking them seriously, and setting aside time to do them.
 
-I personally had issues loading IDRs with my items. So instead of using the entire method ThunderKit suggest, I instead modified their code and ripped most of the data from it. Once I acieved that, I was able to use ItemAPI to instance all of my items, with the appropriate IDRs attached.
+I personally had issues loading IDRs with my items. So instead of using the entire method ThunderKit suggest, I instead modified their code and ripped most of the data from it. Once I achieved that, I was able to use ItemAPI to instance all of my items, with the appropriate IDRs attached.
 
 ```cs
 foreach (var item in ContentPackProvider.serializedContentPack.itemDefs)
