@@ -15,11 +15,11 @@ __Flair:__
 - Holograms
 
 ### Director Integration
-Kicking off the important section, it would be a good idea to start with understanding how RoR2 handles spawning interactables. The director purchases interactables and monsters from a DirectorCardCategorySelection. These tend to be prefixed with dccs. Thesea are essentially a 2d array containning sorted spawn cards.
+Kicking off the important section, it would be a good idea to start with understanding how RoR2 handles spawning interactables. The director purchases interactables and monsters from a DirectorCardCategorySelection. These tend to be prefixed with dccs. These are essentially a 2d array containing sorted spawn cards.
 
 ![An Image of a dccs](https://github.com/TotalSync/Axolotl/blob/main/src/img/dccs.png?raw=true)
 
-This allows the Director to select an apporpriate interactable to spawn. If you wanted to integrate  your interactables into the spawn table, looking into the InteractablesAPI from R2API might be a good starting point. As it is right now, I do not have my interactables integrated into the spawn pool, so I do not know for a 100% fact how to do it.
+This allows the Director to select an appropriate interactable to spawn. If you wanted to integrate  your interactables into the spawn table, looking into the InteractablesAPI from R2API might be a good starting point. As it is right now, I do not have my interactables integrated into the spawn pool, so I do not know for a 100% fact how to do it.
 Interactable spawn cards (isc) are of a similar vein. They supply the director with all of the information necessary to spawn the interactable in the world, and conditions for which it is to spawn or not to spawn.
 
 ![An Image of an Interactable Spawn Card](https://github.com/TotalSync/Axolotl/blob/main/src/img/isc.png?raw=true)
@@ -30,15 +30,15 @@ This is a difficult topic to describe. The easiest way to understand the relatio
 
 ![An Image of the Controller Behaviour Structure](https://github.com/TotalSync/Axolotl/blob/main/src/img/controller_behavior.png?raw=true)
 
-In this image, the Holder has the Controller script on it, and the Shops are the Children which have the Behavior scripts on them. I actually spawn each of the Shops using the Controller script. I do this because if the Director was spawnning this, it would not care what spawnned in the shop. Its only concern is that the proper interactable was spawnned. RoR2 does a similar thing in their spawinning of the multishops.
+In this image, the Holder has the Controller script on it, and the Shops are the Children which have the Behavior scripts on them. I actually spawn each of the Shops using the Controller script. I do this because if the Director was spawning this, it would not care what spawned in the shop. Its only concern is that the proper interactable was spawned. RoR2 does a similar thing in their spawning of the multishops.
 I was unable to modify the original multishops to fit my need because the original shops pulled from a hard loot table that I could not configure. Creating them from scratch worked out better in the long run, but it was definitely more work.
 To sum this section up, The Controller controls the children Behaviours. The Behaviours actually control the basic behaviors of the shop, but the controller can modify them if a certain condition is met. (i.e. another terminal was purchased and this terminal needs to close now.)
 
 ### PurchaseInteractions
 
-PurchaseInteraction is a sript that goes on every single interactable in game. This script controls deduction of money from the player among other things. It also can be alterd to remove items from the player as well. The PurchaseInteraction goes on the object that has the Behaviour script, as the PurchaseInteraction is the script that allows for an interaction.
+PurchaseInteraction is a script that goes on every single interactable in game. This script controls deduction of money from the player among other things. It also can be altered to remove items from the player as well. The PurchaseInteraction goes on the object that has the Behaviour script, as the PurchaseInteraction is the script that allows for an interaction.
 
-![An Imgae of the PurchaseInteraction](https://github.com/TotalSync/Axolotl/blob/main/src/img/purchase.png?raw=true)
+![An Image of the PurchaseInteraction](https://github.com/TotalSync/Axolotl/blob/main/src/img/purchase.png?raw=true)
 ![An Image depicting the different types of costs PruchaseInteraction Supports](https://github.com/TotalSync/Axolotl/blob/main/src/img/purchase_cost.png?raw=true)
 
 In the first image, take note that the check box "Ignore Sphere-Cast for Interactability" is marked. This caused a number of small issues in my scripts when I was debugging. I am still not sure as to the full scope of this setting, but it messed with a good bit. The next thing to notice is the section Named "On Purchase (Interactor)". This is an explicit way of setting hooks. Do note that there is a way to dynamically set hooks.
