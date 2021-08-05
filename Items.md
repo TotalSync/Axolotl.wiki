@@ -12,7 +12,7 @@ Items are composed of a number of important component:
 7. Item Tier
 8. Unlockable Def
 
-![An image of a new ItemDef](https://github.com/TotalSync/Axolotl/tree/main/src/imgitemdef.png)
+![An image of a new ItemDef](https://github.com/TotalSync/Axolotl/tree/main/src/img/itemdef.png)
 
 Creating a new ItemDef from thunderkit will yeild the shown data above. The first thing you notice is the Tier, and tokens. Most of these spaces are self-explainator. Do note, that for any Language Token, the convention is to follow this format: `[MODPREFIX]_[ITEMFUNCTION]_[TYPETAG]` as an example, for the Item, Greedy Milk, its pickup token looks like: `AXOLOT_HEALTH_PER_LEVEL_PICKUP`. These tokens are used with R2API to replace the token name itself, with the appropriate text needed. I am currently transitioning to a new way of managing Language Tokens, so I will not include much here. Also do note, that when creating the language file strings, you can use RoR2's [styling](https://github.com/risk-of-thunder/R2Wiki/wiki/Style-Reference-Sheet) to help bring your items alive.
 
